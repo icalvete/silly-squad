@@ -1,7 +1,7 @@
 # Bitácora del Proyecto: Tactical Squad
 
 > Archivo de seguimiento para continuidad del desarrollo.
-> **Última actualización:** 2025-12-23
+> **Última actualización:** 2025-12-24
 
 ---
 
@@ -34,8 +34,9 @@
 | Selección rectángulo | ✅ Funciona | Arrastrar para selección múltiple |
 | Movimiento | ✅ Funciona | Click derecho mueve todas las seleccionadas |
 | Menú de prueba | ✅ Funciona | Slider 1-5 criaturas, ESC vuelve al menú |
-| Pathfinding | ✅ Funciona | NavigationAgent2D con evasión entre criaturas |
-| Obstáculos | ✅ Funciona | 3 obstáculos de prueba con NavigationObstacle2D |
+| Pathfinding | ✅ Funciona | NavigationAgent2D (avoidance desactivado) |
+| Niveles | ✅ Funciona | 2 niveles: simple y laberinto complejo |
+| Debug HUD | ✅ Funciona | F1 panel, F2 visualiza nav mesh |
 
 ### Pendiente (decidir contigo)
 - [ ] Sistema de disparo
@@ -63,7 +64,12 @@ mi-juego/
 │
 ├── scenes/
 │   ├── main_menu.tscn       # Menú de configuración
-│   ├── game_level.tscn      # Nivel con NavigationRegion2D
+│   ├── levels/
+│   │   ├── level_pathfinding.tscn  # Nivel 1: 3 muros
+│   │   └── level_maze.tscn         # Nivel 2: Laberinto
+│   ├── ui/
+│   │   └── debug_hud.tscn   # HUD de debug (F1/F2)
+│   ├── game_level.tscn      # Nivel legacy
 │   ├── main.tscn            # Escena legacy
 │   └── creature.tscn        # Escena base (con NavigationAgent2D)
 │
@@ -82,6 +88,8 @@ mi-juego/
 | Deseleccionar | Click izquierdo en vacío |
 | Mover | Click derecho (todas las seleccionadas) |
 | Volver al menú | ESC |
+| Debug panel | F1 |
+| Ver nav mesh | F2 |
 
 ---
 
@@ -201,6 +209,30 @@ order_completed
   - 3 obstáculos (2 cuadrados, 1 muro horizontal)
   - NavigationObstacle2D para evasión dinámica
   - Huecos en NavigationPolygon para rutas
+
+### 2025-12-24 - Sesión 3 (Debug HUD, Niveles, Fix Godot 4.5)
+
+**Problemas resueltos:**
+- Crash por `make_polygons_from_outlines()` deprecado en Godot 4.5
+  - Solución: Usar nuevo API `NavigationServer2D.parse_source_geometry_data()` + `bake_from_source_geometry_data()`
+- Movimiento orbital/vibrante cerca de obstáculos
+  - Causa: `avoidance_enabled` con obstáculos rectangulares
+  - Solución: Desactivar avoidance, simplificar `_process_movement()`
+- `NavigationServer2D.set_debug_enabled()` no funciona en runtime
+  - Solución: Overlay personalizado que dibuja los polígonos manualmente
+
+**Funcionalidades implementadas:**
+- ✅ Debug HUD (debug_hud.gd / debug_hud.tscn)
+  - F1: Mostrar/ocultar panel con FPS, criaturas, seleccionadas
+  - F2: Visualizar malla de navegación (overlay azul/rojo)
+- ✅ Nivel 1: Pathfinding simple (level_pathfinding.tscn)
+  - 3 muros verticales con patrón zig-zag
+  - 7 polígonos de navegación
+- ✅ Nivel 2: Laberinto complejo (level_maze.tscn)
+  - 17 segmentos de muro en 7 columnas
+  - 52 polígonos de navegación
+  - Muros visibles con ColorRect
+- ✅ Selector de niveles en menú principal
 
 ---
 

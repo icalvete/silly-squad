@@ -6,7 +6,9 @@
       "Bash(echo:*)",
       "Bash(timeout 8 godot:*)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nfeat: Implement pathfinding system with debug tools and maze levels\n\n- Add NavigationAgent2D-based pathfinding for creatures\n- Fix Godot 4.5 navigation baking \\(use new API instead of deprecated make_polygons_from_outlines\\)\n- Create DebugHUD with F1 toggle and F2 for nav mesh visualization\n- Add custom nav mesh overlay drawing \\(NavigationServer2D.set_debug_enabled only works in editor\\)\n- Create Level 1: Simple pathfinding with 3 vertical walls\n- Create Level 2: Complex maze with 17 wall segments\n- Add level selection to main menu\n\n🤖 Generated with [Claude Code]\\(https://claude.com/claude-code\\)\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git commit:*)"
     ]
   }
 }

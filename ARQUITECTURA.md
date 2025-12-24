@@ -19,11 +19,17 @@ mi-juego/
 │   ├── game_controller.gd     # Control de input y selección
 │   ├── game_config.gd         # Autoload de configuración global
 │   ├── game_level.gd          # Control del nivel de juego
-│   └── main_menu.gd           # Menú de configuración
+│   ├── main_menu.gd           # Menú de configuración
+│   └── debug_hud.gd           # HUD de debug (F1/F2)
 │
 ├── scenes/                    # Escenas de Godot (.tscn)
 │   ├── main_menu.tscn         # Menú principal
-│   ├── game_level.tscn        # Nivel de juego (con NavigationRegion2D)
+│   ├── levels/
+│   │   ├── level_pathfinding.tscn  # Nivel 1: 3 muros simples
+│   │   └── level_maze.tscn         # Nivel 2: Laberinto complejo
+│   ├── ui/
+│   │   └── debug_hud.tscn     # HUD de debug
+│   ├── game_level.tscn        # Nivel de juego legacy
 │   ├── main.tscn              # Escena de prueba legacy
 │   └── creature.tscn          # Escena base de criatura
 │
@@ -368,9 +374,64 @@ move_and_slide()
 ```
 path_desired_distance = 8.0   # Distancia para cambiar de waypoint
 target_desired_distance = 8.0 # Distancia para considerar llegada
-avoidance_enabled = true      # Evitar colisiones entre criaturas
-radius = 20.0                 # Radio de evasión
+avoidance_enabled = false     # Desactivado (causaba órbitas extrañas)
 ```
+
+### Baking de Navegación (Godot 4.5)
+
+El método `make_polygons_from_outlines()` está deprecado en Godot 4.5.
+Usamos el nuevo API:
+
+```gdscript
+func _bake_navigation() -> void:
+    var nav_region := get_node_or_null("NavigationRegion2D") as NavigationRegion2D
+    if nav_region and nav_region.navigation_polygon:
+        var source_geometry := NavigationMeshSourceGeometryData2D.new()
+        NavigationServer2D.parse_source_geometry_data(
+            nav_region.navigation_polygon,
+            source_geometry,
+            nav_region
+        )
+        NavigationServer2D.bake_from_source_geometry_data(
+            nav_region.navigation_polygon,
+            source_geometry
+        )
+```
+
+---
+
+## Sistema de Debug (DebugHUD)
+
+### Controles
+
+| Tecla | Acción |
+|-------|--------|
+| F1 | Mostrar/ocultar panel de debug |
+| F2 | Visualizar malla de navegación |
+
+### Visualización de Nav Mesh
+
+`NavigationServer2D.set_debug_enabled()` solo funciona en el editor.
+Para runtime, dibujamos un overlay personalizado:
+
+- **Azul semi-transparente:** Polígonos navegables
+- **Líneas azules:** Contornos de polígonos
+- **Líneas rojas:** Outlines (obstáculos)
+
+---
+
+## Niveles
+
+### Nivel 1: Pathfinding (level_pathfinding.tscn)
+- 3 muros verticales simples
+- Patrón zig-zag básico
+- 7 polígonos de navegación
+
+### Nivel 2: Laberinto (level_maze.tscn)
+- 17 segmentos de muro
+- 7 columnas con huecos alternados
+- 52 polígonos de navegación
+- Requiere navegación compleja
 
 ---
 
