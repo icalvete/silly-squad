@@ -1,0 +1,199 @@
+[gd_scene load_steps=4 format=3 uid="uid://lvl_maze"]
+
+[ext_resource type="Script" path="res://scripts/game_level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="2_controller"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_hud.tscn" id="3_debug"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1"]
+outlines = Array[PackedVector2Array]([PackedVector2Array(20, 20, 1260, 20, 1260, 700, 20, 700), PackedVector2Array(150, 20, 150, 200, 170, 200, 170, 20), PackedVector2Array(150, 300, 150, 500, 170, 500, 170, 300), PackedVector2Array(150, 600, 150, 700, 170, 700, 170, 600), PackedVector2Array(300, 100, 300, 400, 320, 400, 320, 100), PackedVector2Array(300, 500, 300, 700, 320, 700, 320, 500), PackedVector2Array(450, 20, 450, 300, 470, 300, 470, 20), PackedVector2Array(450, 400, 450, 600, 470, 600, 470, 400), PackedVector2Array(600, 100, 600, 200, 620, 200, 620, 100), PackedVector2Array(600, 300, 600, 500, 620, 500, 620, 300), PackedVector2Array(600, 600, 600, 700, 620, 700, 620, 600), PackedVector2Array(750, 20, 750, 400, 770, 400, 770, 20), PackedVector2Array(750, 500, 750, 700, 770, 700, 770, 500), PackedVector2Array(900, 100, 900, 300, 920, 300, 920, 100), PackedVector2Array(900, 400, 900, 600, 920, 600, 920, 400), PackedVector2Array(1050, 20, 1050, 200, 1070, 200, 1070, 20), PackedVector2Array(1050, 300, 1050, 500, 1070, 500, 1070, 300), PackedVector2Array(1050, 600, 1050, 700, 1070, 700, 1070, 600)])
+agent_radius = 15.0
+
+[node name="LevelMaze" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_1")
+
+[node name="Floor" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0.12, 0.12, 0.18, 1)
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="W1a" type="ColorRect" parent="Walls"]
+offset_left = 150.0
+offset_top = 20.0
+offset_right = 170.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W1b" type="ColorRect" parent="Walls"]
+offset_left = 150.0
+offset_top = 300.0
+offset_right = 170.0
+offset_bottom = 500.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W1c" type="ColorRect" parent="Walls"]
+offset_left = 150.0
+offset_top = 600.0
+offset_right = 170.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W2a" type="ColorRect" parent="Walls"]
+offset_left = 300.0
+offset_top = 100.0
+offset_right = 320.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W2b" type="ColorRect" parent="Walls"]
+offset_left = 300.0
+offset_top = 500.0
+offset_right = 320.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W3a" type="ColorRect" parent="Walls"]
+offset_left = 450.0
+offset_top = 20.0
+offset_right = 470.0
+offset_bottom = 300.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W3b" type="ColorRect" parent="Walls"]
+offset_left = 450.0
+offset_top = 400.0
+offset_right = 470.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W4a" type="ColorRect" parent="Walls"]
+offset_left = 600.0
+offset_top = 100.0
+offset_right = 620.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W4b" type="ColorRect" parent="Walls"]
+offset_left = 600.0
+offset_top = 300.0
+offset_right = 620.0
+offset_bottom = 500.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W4c" type="ColorRect" parent="Walls"]
+offset_left = 600.0
+offset_top = 600.0
+offset_right = 620.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W5a" type="ColorRect" parent="Walls"]
+offset_left = 750.0
+offset_top = 20.0
+offset_right = 770.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W5b" type="ColorRect" parent="Walls"]
+offset_left = 750.0
+offset_top = 500.0
+offset_right = 770.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W6a" type="ColorRect" parent="Walls"]
+offset_left = 900.0
+offset_top = 100.0
+offset_right = 920.0
+offset_bottom = 300.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W6b" type="ColorRect" parent="Walls"]
+offset_left = 900.0
+offset_top = 400.0
+offset_right = 920.0
+offset_bottom = 600.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W7a" type="ColorRect" parent="Walls"]
+offset_left = 1050.0
+offset_top = 20.0
+offset_right = 1070.0
+offset_bottom = 200.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W7b" type="ColorRect" parent="Walls"]
+offset_left = 1050.0
+offset_top = 300.0
+offset_right = 1070.0
+offset_bottom = 500.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="W7c" type="ColorRect" parent="Walls"]
+offset_left = 1050.0
+offset_top = 600.0
+offset_right = 1070.0
+offset_bottom = 700.0
+mouse_filter = 2
+color = Color(0.4, 0.3, 0.25, 1)
+
+[node name="GameController" type="Node2D" parent="."]
+script = ExtResource("2_controller")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="LevelTitle" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 46.0
+text = "NIVEL 2: LABERINTO COMPLEJO"
+
+[node name="Instructions" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 450.0
+offset_bottom = 150.0
+mouse_filter = 2
+text = "Navega el laberinto complejo:
+- F1: Debug panel
+- F2: Ver malla de navegacion
+- Click derecho para mover"
+
+[node name="BackLabel" type="Label" parent="UI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 46.0
+grow_horizontal = 0
+text = "ESC = Menu"
+horizontal_alignment = 2
+
+[node name="DebugHUD" parent="." instance=ExtResource("3_debug")]

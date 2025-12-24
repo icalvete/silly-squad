@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://creature01"]
+
+[ext_resource type="Script" path="res://scripts/creature.gd" id="1_creature"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 16.0
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_sprite"]
+size = Vector2(32, 32)
+
+[node name="Creature" type="CharacterBody2D" groups=["creatures"]]
+collision_layer = 1
+script = ExtResource("1_creature")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.3, 0.6, 1, 1)
+texture = SubResource("PlaceholderTexture2D_sprite")
+
+[node name="SelectionBorder" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18, -18, -18)
+closed = true
+width = 2.0
+default_color = Color(0.2, 1, 0.4, 0.8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_body")
+
+[node name="DirectionIndicator" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 20, 0)
+width = 2.0
+default_color = Color(1, 1, 1, 0.6)
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 8.0
+target_desired_distance = 8.0
+avoidance_enabled = false
